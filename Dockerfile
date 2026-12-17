@@ -22,4 +22,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:aac50ceef10391e78a899e3d2ccd00b
 WORKDIR /app
 COPY --from=build /app .
 
+# Config never changes in the image; skip the inotify instance shared with every root container on the node
+ENV DOTNET_hostBuilder__reloadConfigOnChange=false
+
 ENTRYPOINT ["dotnet", "ical2s3grpc.dll"]
